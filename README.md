@@ -136,6 +136,8 @@ cp ${ENVNAME}.png *.zip ../wolvic-test-environments/${ENVNAME}
 
 |    | ID | Title | Author | License |
 | -- | -- | ----- | ------ | ------- |
+| ![](glasshouse/glasshouse.png) | `glasshouse` | [Glasshouse Sunset](https://polyhaven.com/a/glasshouse_sunset) | **Jarod Guest, Greg Zaal** | CC0 |
+| ![](aarfontein/aarfontein.png) | `aarfontein` | [Aarfontein Dawn](https://polyhaven.com/a/aarfontein_dawn) | **Jarod Guest, Greg Zaal** | CC0 |
 | ![](ladybrand/ladybrand.png) | `ladybrand` | [Ladybrand Heritage House](https://polyhaven.com/a/ladybrand_heritage_house) | **Dario Barresi** | CC0 |
 | ![](lubnaig/lubnaig.png) | `lubnaig` | [Loch Lubnaig](https://www.flickr.com/photos/herbraab/53988616599/) | **H. Raab** | CC BY-NC-ND |
 | ![](fanes/fanes.png) | `fanes` | [360 panorama at Sbarco de Fanes](https://www.flickr.com/photos/sitoo/35978139575/) | **Sitoo** | CC BY-NC-ND |

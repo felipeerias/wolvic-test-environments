@@ -5,6 +5,20 @@
     "environments":
     [
       {
+        "value": "glasshouse",
+        "title": "Glasshouse Sunset by Jarod Guest, Greg Zaal (CC0)",
+        "thumbnail": "https://darker.ink/wolvic-test-environments/glasshouse/glasshouse.png",
+        "payload": "https://darker.ink/wolvic-test-environments/glasshouse/glasshouse.zip",
+        "source": "https://polyhaven.com/a/glasshouse_sunset"
+      },
+      {
+        "value": "aarfontein",
+        "title": "Aarfontein Dawn by Jarod Guest, Greg Zaal (CC0)",
+        "thumbnail": "https://darker.ink/wolvic-test-environments/aarfontein/aarfontein.png",
+        "payload": "https://darker.ink/wolvic-test-environments/aarfontein/aarfontein.zip",
+        "source": "https://polyhaven.com/a/aarfontein_dawn"
+      },
+      {
         "value": "ladybrand",
         "title": "Ladybrand Heritage House by Dario Barresi (CC0)",
         "thumbnail": "https://darker.ink/wolvic-test-environments/ladybrand/ladybrand.png",
