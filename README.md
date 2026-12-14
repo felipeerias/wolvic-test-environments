@@ -90,10 +90,14 @@ cp ${ENVNAME}.png *.zip ../wolvic-test-environments/${ENVNAME}
 
 |    | ID | Title | Author | License |
 | -- | -- | ----- | ------ | ------- |
+| ![](animesky/animesky.png) | `animesky` | [_Anime Sky_](https://sketchfab.com/3d-models/free-skybox-anime-sky-56a60c1d1e8b44eabff138374f996d8f) | **Paul** at Sketchfab | CC BY |
+| ![](futuristiccity/futuristiccity.png) | `futuristiccity` | [_Futuristic City_](https://sketchfab.com/3d-models/free-skybox-rooftops-futuristic-city-9b65d7f199a74f1dadef76a438244502) | **Paul** at Sketchfab | CC BY |
+| ![](desolation/desolation.png) | `desolation` | [Valley of Desolation](https://polyhaven.com/a/valley_of_desolation) | **Dario Barresi** | CC0 |
+| ![](venicesunset/venicesunset.png) | `venicesunset` | [Venice Sunset](https://polyhaven.com/a/venice_sunset) | **Greg Zaal** | CC0 |
+| ![](hillyterrain/hillyterrain.png) | `hillyterrain` | [Hilly Terrain 01](https://polyhaven.com/a/hilly_terrain_01) | **Sergej Majboroda** | CC0 |
+| ![](goegap/goegap.png) | `goegap` | [Goegap](https://polyhaven.com/a/goegap) | **Greg Zaal** | CC0 |
 | ![](cannon/cannon.png) | `cannon` | [Cannon](https://polyhaven.com/a/cannon) | **Greg Zaal** | CC0 |
 | ![](dikhololonight/dikhololonight.png) | `dikhololonight` | [Dikhololo Night](https://polyhaven.com/a/dikhololo_night) | **Greg Zaal** | CC0 |
-| ![](goegap/goegap.png) | `goegap` | [Goegap](https://polyhaven.com/a/goegap) | **Greg Zaal** | CC0 |
-| ![](hillyterrain/hillyterrain.png) | `hillyterrain` | [Hilly Terrain 01](https://polyhaven.com/a/hilly_terrain_01) | **Sergej Majboroda** | CC0 |
 | ![](eveningroad/eveningroad.png) | `eveningroad` | [Rural Evening Road](https://polyhaven.com/a/rural_evening_road) | **Alexander Scholten** | CC0 |
 | ![](malibuoverlook/malibuoverlook.png) | `malibuoverlook` | [_Malibu Overlook_](https://sketchfab.com/3d-models/sky-pano-malibu-overlook-8ef3cf8d717d4598a661e41fc2a7097f) | **MozillaHubs** at Sketchfab | CC BY-NC-SA |
 | ![](snowycabin/snowycabin.png) | `snowycabin` | [_Snowy Cabin_](https://sketchfab.com/3d-models/free-skybox-snowy-cabin-c672c14f6aa64af89b1f52d6d1ac8b24) | **Paul** at Sketchfab | CC BY |
@@ -109,7 +113,7 @@ cp ${ENVNAME}.png *.zip ../wolvic-test-environments/${ENVNAME}
 | ![](lobos/lobos.png) | `lobos` |  [Lobos, Fuerteventura](https://www.flickr.com/photos/simonwaldherr/51638698181/) | **Simon Waldherr** | CC BY-NC-SA |
 | ![](nostalgiablue/nostalgiablue.png) | `nostalgiablue` |  [Colors of Nostalgia (Blue)](https://www.flickr.com/photos/thelastminute/52426821655/) | **Duncan Rawlinson** | CC BY-NC |
 | ![](nostalgiaorange/nostalgiaorange.png) | `nostalgiaorange` |  [Colors of Nostalgia (Orange)](https://www.flickr.com/photos/thelastminute/52425863182) | **Duncan Rawlinson** | CC BY-NC |
-| ![](fantasylandscape3/fantasylandscape3.png) | `fantasylandscape3` |  [Fantasy Landscape 2](https://sketchfab.com/3d-models/fantasy-landscape-3-ded6e2bb0cfd4ef785b81fed2178c2fd) | Giimann | CC BY |
+| ![](fantasylandscape3/fantasylandscape3.png) | `fantasylandscape3` | [_Fantasy Landscape 3_](https://sketchfab.com/3d-models/fantasy-landscape-3-ded6e2bb0cfd4ef785b81fed2178c2fd) | **Giimann** at Sketchfab | CC BY |
 | ![](goatrock/goatrock.png) | `goatrock` | [Goat Rock State Beach](https://www.flickr.com/photos/54144402@N03/49263489461/) | **Bob Dass** | CC BY |
 | ![](kinderdijk/kinderdijk.png) | `kinderdijk` | [Kinderdijk](https://flickr.com/photos/aldo/4584265973/) | **Aldo Hoeben** | CC BY-NC | 
 | ![](wadakura/wadakura.png) | `wadakura` | [Wadakura fountain park](https://www.flickr.com/photos/heiwa4126/4231022562/) | **heiwa4126** | CC BY |
@@ -133,7 +137,6 @@ cp ${ENVNAME}.png *.zip ../wolvic-test-environments/${ENVNAME}
 |    | ID | Title | Author | License |
 | -- | -- | ----- | ------ | ------- |
 | ![](ladybrand/ladybrand.png) | `ladybrand` | [Ladybrand Heritage House](https://polyhaven.com/a/ladybrand_heritage_house) | **Dario Barresi** | CC0 |
-| ![](desolation/desolation.png) | `desolation` | [Valley of Desolation](https://polyhaven.com/a/valley_of_desolation) | **Dario Barresi** | CC0 |
 | ![](lubnaig/lubnaig.png) | `lubnaig` | [Loch Lubnaig](https://www.flickr.com/photos/herbraab/53988616599/) | **H. Raab** | CC BY-NC-ND |
 | ![](fanes/fanes.png) | `fanes` | [360 panorama at Sbarco de Fanes](https://www.flickr.com/photos/sitoo/35978139575/) | **Sitoo** | CC BY-NC-ND |
 | ![](urriellu/urriellu.png) | `urriellu` | [Desde la cima del Picu Urriellu](https://www.flickr.com/photos/sitoo/7999159134/) | **Sitoo** | CC BY-NC-ND |
@@ -141,7 +144,6 @@ cp ${ENVNAME}.png *.zip ../wolvic-test-environments/${ENVNAME}
 | ![](cobblestone/cobblestone.png) | `cobblestone` | [Cobblestone Parish Road](https://polyhaven.com/a/cobblestone_parish_road) | **Elvis Posa** | CC0 |
 | ![](cloister/cloister.png) | `cloister` | [Historic Cloister Passage](https://polyhaven.com/a/historic_cloister_passage) | **Elvis Posa** | CC0 |
 | ![](camdeboo/camdeboo.png) | `camdeboo` | [Camdeboo Road](https://polyhaven.com/a/camdeboo_road) | **Dario Barresi, Jarod Guest** | CC0 |
-| ![](venicesunset/venicesunset.png) | `venicesunset` | [Venice Sunset](https://polyhaven.com/a/venice_sunset) | **Greg Zaal** | CC0 |
 | ![](moonlessgolf/moonlessgolf.png) | `moonlessgolf` | [Moonless Golf](https://polyhaven.com/a/moonless_golf) | **Greg Zaal** | CC0 |
 | ![](ahlbeck/ahlbeck.png) | `ahlbeck` | [Ahlbeck Seebrücke](https://www.flickr.com/photos/165401243@N04/54803640421/") |  **j.nagel** | Public Domain |
 | ![](belltower/belltower.png) | `belltower` | [Bell Tower](https://polyhaven.com/a/bell_tower") | **Dario Barresi** | CC0 |
@@ -164,10 +166,7 @@ cp ${ENVNAME}.png *.zip ../wolvic-test-environments/${ENVNAME}
 | ![](winterforest/winterforest.png) | `winterforest` | [_Winter Forest_](https://sketchfab.com/3d-models/sky-pano-winter-forest-b42c27358ab04e8885ffb2ecf69c352c) | **MozillaHubs** at Sketchfab | CC BY-NC-SA |
 | ![](monumentvalley/monumentvalley.png) | `monumentvalley` | [_Monument Valley Lookout_](https://sketchfab.com/3d-models/sky-pano-monument-valley-lookout-b9ead322f9bd40ec8eb6a2d33908e592) | **MozillaHubs** at Sketchfab | CC BY-NC-SA |
 | ![](milkyway/milkyway.png) | `milkyway` | [_Milkyway_](https://sketchfab.com/3d-models/sky-pano-milkyway-0016725c047a4ea18cd0b5e5ef2fe441) | **MozillaHubs** at Sketchfab | CC BY-NC-SA |
-| ![](animesky/animesky.png) | `animesky` | [_Anime Sky_](https://sketchfab.com/3d-models/free-skybox-anime-sky-56a60c1d1e8b44eabff138374f996d8f) | **Paul** at Sketchfab | CC BY |
-| ![](futuristiccity/futuristiccity.png) | `futuristiccity` | [_Futuristic City_](https://sketchfab.com/3d-models/free-skybox-rooftops-futuristic-city-9b65d7f199a74f1dadef76a438244502) | **Paul** at Sketchfab | CC BY |
 | ![](fairytalegarden/fairytalegarden.png) | `fairytalegarden` | [_Fairytale_Garden_](https://sketchfab.com/3d-models/fairytale-garden-bc4b1df99f764a7384870dd64ed47313) | **Giimann** at Sketchfab | CC BY |
-| ![](fantasylandscape3/fantasylandscape3.png) | `fantasylandscape3` | [_Fantasy Landscape 3_](https://sketchfab.com/3d-models/fantasy-landscape-3-ded6e2bb0cfd4ef785b81fed2178c2fd) | **Giimann** at Sketchfab | CC BY |
 | ![](lowpolyroom/lowpolyroom.png) | `lowpolyroom` | [_Stylized Room_](https://sketchfab.com/3d-models/skybox-stylized-room-41f386740dbb4de7af2724734f98151f) | **Van_Twinkle** at Sketchfab | CC BY |
 | ![](tychoskymap/tychoskymap.png) | `tychoskymap` | [_Tycho Catalog Skymap_](https://svs.gsfc.nasa.gov/3895) | **NASA/Goddard Space Flight Center** |  |
 | ![](hayloft/hayloft.png) | `hayloft` | [_Hayloft_](https://polyhaven.com/a/hayloft) | **Adrian Kubasa** at Poly Haven | CC0 |
