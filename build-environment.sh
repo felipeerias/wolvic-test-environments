@@ -102,14 +102,20 @@
 #
 # Known limitation: ffmpeg's EXR decoder fails ("decode_block() failed") on
 # PIZ-compressed EXRs that carry an alpha channel (e.g. PolyHaven's
-# camdeboo_road). Strip the alpha first, e.g. with the OpenEXR Python
-# bindings (pip install OpenEXR numpy):
-#   with OpenEXR.File(src) as f: rgb = f.channels()["RGBA"].pixels[..., :3]
+# camdeboo_road and most aarfontein_* HDRIs). ffmpeg then still exits 0 with a
+# black image, so this script checks for that and stops with an error. Strip
+# the alpha first, e.g. with the OpenEXR Python bindings (pip install OpenEXR numpy):
+#   import OpenEXR, numpy as np
+#   with OpenEXR.File(src) as f:
+#       rgb = np.ascontiguousarray(f.channels()["RGBA"].pixels[..., :3])
 #   OpenEXR.File({"compression": OpenEXR.ZIP_COMPRESSION,
 #                 "type": OpenEXR.scanlineimage}, {"RGB": rgb}).write(dst)
+# The np.ascontiguousarray() is required: OpenEXR 3.5 ignores the strides of
+# the [..., :3] view and writes garbage pixels without it.
 # DWAA-compressed RGBA EXRs (e.g. cannon) decode fine.
 #
-# Dependencies: ffmpeg (with v360+zscale+tonemap), ffprobe, convert, zip, mipgen.
+# Dependencies: ffmpeg (with v360+zscale+tonemap), ffprobe, convert, zip, mipgen
+# (from Filament's tools; on Ubuntu: apt install libfilament-tools).
 
 set -euo pipefail
 
@@ -187,6 +193,18 @@ else
     fi
 fi
 
+# Check the tools up front, so a missing one fails now rather than after the
+# projection and resampling (mipgen is only needed at the packaging step).
+for tool in ffmpeg ffprobe convert zip mipgen; do
+    if ! command -v "$tool" >/dev/null; then
+        print -u2 "Error: '$tool' not found in PATH."
+        if [[ "$tool" == mipgen ]]; then
+            print -u2 "       mipgen is part of Filament's tools; on Ubuntu: sudo apt install libfilament-tools"
+        fi
+        exit 1
+    fi
+done
+
 # Sanity-check the source is 2:1 equirectangular. ffmpeg autorotates sources
 # that carry rotation metadata (e.g. EXIF Orientation on JPEGs), so compare
 # the dimensions as they will be after that rotation.
@@ -214,8 +232,6 @@ STRIP_H=$((EDGE_HIGH * 2))
 
 WORK_DIR="$(mktemp -d -t wolvic-env-XXXXXX)"
 trap "rm -rf '$WORK_DIR'" EXIT
-
-mkdir -p "$OUT_DIR"
 
 echo "==> Building '$ENV_NAME'"
 echo "    source : $SRC (${SRC_DIMS}, ${MODE:u})"
@@ -265,9 +281,25 @@ else
     # JPEGs are resampled as RGB rather than as 4:2:0 planes.
     FILTERS="format=rgb24,${PROJECT}"
 fi
+# ffmpeg exits 0 even when the decoder fails (e.g. "decode_block() failed" on
+# PIZ+alpha EXRs) and writes a black frame; -err_detect explode does not
+# change that. So check its log for decode errors and the result for black.
+FFLOG="$WORK_DIR/ffmpeg.log"
+FF_RC=0
 ffmpeg -hide_banner -loglevel warning -y -i "$SRC" \
     -vf "$FILTERS" \
-    -frames:v 1 -update 1 "$STRIP"
+    -frames:v 1 -update 1 "$STRIP" 2>"$FFLOG" || FF_RC=$?
+if (( FF_RC != 0 )) || grep -qE 'decode_block\(\) failed|Error while decoding' "$FFLOG" \
+        || [[ "$(convert "$STRIP" -format '%[fx:maxima]' info:)" == 0 ]]; then
+    head -n 6 "$FFLOG" >&2
+    print -u2 "Error: ffmpeg could not decode $SRC (exit $FF_RC; see above)."
+    if [[ "$MODE" == hdr ]]; then
+        print -u2 "       If it reported 'decode_block() failed', the EXR is probably PIZ-compressed"
+        print -u2 "       with an alpha channel: see 'Known limitation' at the top of this script."
+    fi
+    exit 1
+fi
+cat "$FFLOG" >&2
 
 # Step 3: crop strip into 6 face files.
 # ffmpeg v360 c3x2 default ordering (out_forder=rludfb):
@@ -328,7 +360,9 @@ convert negz.png -flop -resize "512x512" \
     -gravity Center -crop "256x256+0+0" +repage \
     "${ENV_NAME}.png"
 
-# Step 6: move outputs into place.
+# Step 6: move outputs into place. The output folder is only created now, so
+# a failed build leaves nothing behind.
+mkdir -p "$OUT_DIR"
 mv "${ENV_NAME}.zip" "${ENV_NAME}_ktx.zip" "${ENV_NAME}_ktx_srgb.zip" \
    "${ENV_NAME}_misc.zip" "${ENV_NAME}_misc_srgb.zip" "${ENV_NAME}.png" \
    "$OUT_DIR/"

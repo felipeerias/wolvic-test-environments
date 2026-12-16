@@ -113,5 +113,22 @@ scale=4096:2048"
 fi
 
 echo "==> $OUT  (operator=$OPERATOR, $EV_TAG, peak=$PEAK, desat=$DESAT)"
+# ffmpeg exits 0 even when the EXR decoder fails ("decode_block() failed" on
+# PIZ-compressed EXRs with an alpha channel) and writes a black PNG, so check
+# its log for decode errors and the result for black.
+FFLOG="$(mktemp -t preview-tonemap-XXXXXX.log)"
+trap "rm -f '$FFLOG'" EXIT
+FF_RC=0
 ffmpeg -hide_banner -loglevel warning -y -i "$SRC" -vf "$CHAIN" \
-    -frames:v 1 -update 1 "$OUT"
+    -frames:v 1 -update 1 "$OUT" 2>"$FFLOG" || FF_RC=$?
+if (( FF_RC != 0 )) || grep -qE 'decode_block\(\) failed|Error while decoding' "$FFLOG" \
+        || [[ "$(convert "$OUT" -format '%[fx:maxima]' info:)" == 0 ]]; then
+    head -n 6 "$FFLOG" >&2
+    rm -f "$OUT"
+    print -u2 "Error: ffmpeg could not decode $SRC (exit $FF_RC; see above)."
+    print -u2 "       If it reported 'decode_block() failed', the EXR is probably PIZ-compressed"
+    print -u2 "       with an alpha channel: strip the alpha first (see 'Known limitation' in"
+    print -u2 "       build-environment.sh)."
+    exit 1
+fi
+cat "$FFLOG" >&2
