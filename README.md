@@ -40,7 +40,7 @@ Wolvic uploads the six faces straight into a GL cube map and the user views it f
 
 The HDR path stays in 32-bit float up to the tonemap (ffmpeg `exposure`, `zscale` and `tonemap` all support float), so highlights above 1.0 roll off instead of clipping. `PEAK` (default 10) is the linear value mapped to white; raise it to keep more sky/sun detail, lower it for a brighter, more contrasty result. `DESAT` (default 16) turns the extremely saturated, in-camera-clipped sun core white while leaving the coloured bloom around it alone; set it to 0 for sun-free scenes with bright coloured areas. Until Sept 2026 the exposure step used `lutrgb`, which forced a 16-bit conversion that clipped everything above 1.0; the five EXR environments shipped in Wolvic 1.9 were built that way.
 
-Non-default build parameters of the current EXR environments: `cloister` uses EV -1 and DESAT 0 (sunlit courtyard seen from a shaded passage); all others use the defaults.
+Non-default build parameters of the current EXR environments: `cloister` uses EV -1 and DESAT 0 (sunlit courtyard seen from a shaded passage); `glasshouse` and `aarfontein` use EV -1 (sunset and dawn skies that the source HDRIs expose as bright as daylight); all others use the defaults.
 
 ### From 6 cube map images (legacy)
 
